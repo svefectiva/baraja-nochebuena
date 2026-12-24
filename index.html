@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Baraja de Nochebuena</title>
+<meta name="claude:search" content="Juego familiar de Navidad para el celular: una baraja de 52 cartas con 40 preguntas chuscas y 12 retos sencillos. Se anotan los jugadores, se pasan el teléfono y cada quien toca la baraja para sacar una carta al azar, sin repetir. Mesa roja con cartas verdes y papel picado. Juego de preguntas, rompehielos, conversación en familia.">
+<meta property="og:title" content="Baraja de Nochebuena"><meta property="og:description" content="52 cartas con preguntas y retos para jugar en familia, pasándose el celular.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#b3122a;--deep:#860a1d;--green:#0b5d3b;--gold:#ffc93c;--paper:#fffaf0;--ink:#2b0d12;--pink:#ff5d8f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:#fff;font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;max-width:520px;margin:auto;padding:0 18px 22px;display:flex;flex-direction:column}
+h1,h2{font-family:Chango,"Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button{font:800 17px/1.2 Nunito,system-ui,sans-serif;min-height:48px;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;color:var(--ink);background:var(--gold);touch-action:manipulation}
+button.alt{background:var(--deep);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#flags{display:block;width:100%;height:64px;flex:none}
+#start{display:flex;flex-direction:column;gap:16px;padding-top:14px}
+#start h1{font-size:clamp(28px,8.8vw,44px)}
+#start p{margin:0}
+form{display:flex;gap:10px}
+input{flex:1;font:600 17px Nunito,system-ui,sans-serif;min-height:48px;border:0;border-radius:14px;padding:10px 14px;background:var(--paper);color:var(--ink)}
+input::placeholder{color:#7d5a60}
+#names{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+#names button{background:var(--green);color:#fff;min-height:44px;padding:8px 14px}
+#names span{opacity:.8;margin-left:8px}
+#msg{color:#ffe6a3;min-height:1.4em}
+.fan{display:flex;justify-content:center;height:170px;margin-top:6px}
+.fan i{width:104px;height:150px;margin:0 -22px;border-radius:12px;border:5px solid var(--paper);background:var(--green);box-shadow:0 6px 0 #5e0513;display:grid;place-items:center}
+.fan i:nth-child(1){transform:rotate(-14deg) translateY(12px)}.fan i:nth-child(2){background:var(--pink);z-index:1}.fan i:nth-child(3){transform:rotate(14deg) translateY(12px)}
+.fan svg{width:62px}
+</style>
+<main>
+<svg id="flags" viewBox="0 0 520 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<section id="start">
+  <h1>Baraja de Nochebuena</h1>
+  <div class="fan" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p>52 cartas: 40 preguntas y 12 retos. Anoten a los jugadores en el orden en que están sentados y pásense el celular.</p>
+  <form id="add"><input id="who" aria-label="Nombre del jugador" placeholder="Nombre" maxlength="16" autocomplete="off"><button>Agregar</button></form>
+  <ul id="names"></ul>
+  <button id="go">Empezar a jugar</button>
+  <p id="msg" role="status"></p>
+</section>
+
+<style>
+#game{flex:1;display:flex;flex-direction:column;gap:14px;padding-top:6px}
+#turn{font-size:clamp(23px,6.6vw,32px);text-align:center;overflow-wrap:anywhere}
+#hint{margin:4px 0 0;text-align:center}
+#card{position:relative;flex:1;min-height:370px;width:100%;max-width:370px;align-self:center;border-radius:24px;border:9px solid var(--paper);padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;box-shadow:0 7px 0 #e8d9bd,0 14px 0 #5e0513}
+#card.back{background:var(--green);color:#fff}
+#card.back svg{width:min(58%,190px)}
+#card.q,#card.r{background:var(--paper);color:var(--ink);cursor:default}
+#card.r{background:var(--gold);border-color:var(--paper)}
+#card.in{animation:deal .38s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes deal{from{transform:translateY(-40px) rotate(-7deg) scale(.86);opacity:0}}
+#card b{font:400 19px Chango,"Arial Black",sans-serif;color:var(--red)}
+#card p{margin:0;font-size:clamp(22px,6.4vw,28px);line-height:1.28;font-weight:800;text-wrap:balance}
+#card .mini{width:64px}
+#timer{background:var(--red);color:#fff;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#next{width:100%}
+#left{text-align:center;margin:0;font-size:15px}
+#quit{background:none;color:#fff;text-decoration:underline;min-height:44px;padding:6px}
+</style>
+<section id="game" hidden>
+  <div><h2 id="turn"></h2><p id="hint"></p></div>
+  <div id="card"></div>
+  <div id="acts"><button id="next">Listo, pasar el celular</button><div class="row" style="margin-top:10px"><button class="alt" id="swap">Cambiar carta</button><button class="alt" id="skip">Saltar turno</button></div></div>
+  <button id="draw">Sacar carta</button>
+  <p id="left"></p>
+  <button id="quit">Cambiar jugadores o reiniciar</button>
+</section>
+</main>
+<script>
+{
+const Q=[
+"¿Cuál ha sido el momento más vergonzoso de tu vida?",
+"Platica la última aventura que viviste con la abuela o el abuelo.",
+"¿Cuál es la mentira más grande que les dijiste a tus papás y nunca descubrieron?",
+"¿Qué regalo de Navidad fingiste que te encantó?",
+"¿Cuál ha sido la fiesta más desastrosa que recuerdas de esta familia?",
+"Si esta familia fuera una telenovela, ¿cómo se llamaría y quién sería el villano?",
+"¿Quién de los presentes sobreviviría menos tiempo sin celular?",
+"¿Cuál es el peor corte de pelo o la peor moda que usaste con orgullo?",
+"¿Qué travesura de niño hiciste y le echaste la culpa a alguien más?",
+"¿Quién te gustaba en la primaria y qué hiciste para llamar su atención?",
+"¿Qué comida de la familia nunca te ha gustado y no te habías atrevido a decirlo?",
+"¿Cuál es la frase que más repetía tu mamá cuando te regañaba?",
+"¿A quién de esta mesa llamarías si te metieras en un lío a las 3 de la mañana? ¿Por qué?",
+"¿Cuál ha sido tu peor cita romántica?",
+"¿Qué es lo más raro que has comido y quién te convenció?",
+"¿Cuál es la caída más ridícula que te has dado?",
+"¿A quién le mandaste un mensaje por error y qué decía?",
+"¿Qué canción te sabes completa y te da pena admitirlo?",
+"Si te ganaras la lotería hoy, ¿a quién de aquí le contarías al último?",
+"¿Qué apodo has tenido y de dónde salió?",
+"¿Cuál es tu recuerdo favorito de una Navidad en familia?",
+"¿Qué manía tienes que nadie de aquí conoce?",
+"¿Qué creías de niño que hoy te da risa?",
+"¿Cuál fue el peor regaño que te pusieron en la escuela?",
+"¿Qué es lo más tonto en lo que has gastado tu dinero?",
+"Si pudieras cambiar de vida por un día con alguien de aquí, ¿con quién sería?",
+"¿Qué talento inútil tienes?",
+"¿Cuándo fue la última vez que lloraste de risa?",
+"¿Qué viaje familiar salió muy mal y hoy es una gran anécdota?",
+"¿Qué cosa has roto en casa ajena y no confesaste?",
+"¿Qué consejo de tus papás o abuelos ignoraste y resultó que tenían razón?",
+"¿Quién de la familia cuenta siempre la misma historia? ¿Cuál es?",
+"¿Qué le dirías a tu yo de 15 años?",
+"¿Cuál es el susto más grande que te han dado?",
+"¿Qué aprendiste de la persona que está a tu derecha?",
+"Si solo pudieras cenar un platillo navideño toda tu vida, ¿cuál sería?",
+"¿Qué fue lo más atrevido que hiciste por amor?",
+"¿A qué persona que hoy no está en la mesa te gustaría abrazar y qué le dirías?",
+"¿Qué fue lo mejor que te pasó este año?",
+"¿Qué sueño loco te gustaría cumplir el próximo año?"
+],R=[
+["Imita a alguien de la familia hasta que adivinen quién es.",60],
+["Canta el coro de un villancico como si fueras cantante de ópera.",0],
+["Baila 20 segundos sin música, con toda la actitud.",20],
+["Di «Tres tristes tigres tragaban trigo en un trigal» tres veces seguidas sin equivocarte.",0],
+["Actúa una película sin hablar. Tienen un minuto para adivinarla.",60],
+["Vende la servilleta que tienes enfrente como si fuera un producto de lujo.",30],
+["Dile un piropo chistoso a la persona que está a tu izquierda.",0],
+["Haz reír a alguien de la mesa en 30 segundos, sin tocarlo.",30],
+["Nombra 8 cosas que lleva un nacimiento o un árbol de Navidad en 20 segundos.",20],
+["Habla como Santa Claus hasta que te vuelva a tocar turno.",0],
+["Da un abrazo a la persona que hace más tiempo no abrazas.",0],
+["Propón un brindis para toda la familia, empezando con la palabra «guajolote».",0]
+];
+const DECK=[...Q.map(t=>({t,s:0})),...R.map(([t,s])=>({t,s,r:1}))];
+const $=i=>document.getElementById(i),KEY='baraja-nochebuena';
+// flor de nochebuena
+const petal=(n,r,w,c,o)=>Array.from({length:n},(_,i)=>`<path transform="rotate(${i*360/n+o})" d="M0 0Q${w} ${-r*.5} 0 ${-r}Q${-w} ${-r*.5} 0 0Z" fill="${c}"/>`).join('');
+const flower=(c='')=>`<svg class="${c}" viewBox="-50 -50 100 100" aria-hidden="true">${petal(6,49,20,'#d81b3c',0)}${petal(6,49,4,'#a30d28',0)}${petal(6,34,15,'#ff4a63',30)}<g fill="#ffc93c"><circle r="5"/><circle cx="8" cy="3" r="4"/><circle cx="-7" cy="4" r="4"/><circle cx="1" cy="-8" r="4"/></g></svg>`;
+document.querySelectorAll('.fan i').forEach(e=>e.innerHTML=flower());
+$('flags').innerHTML='<path d="M0 5H520" stroke="#fff" stroke-width="2"/>'+Array.from({length:9},(_,i)=>{const x=i*58+2,c=['#ffc93c','#ff5d8f','#0b8a55','#fffaf0'][i%4];return `<path fill="${c}" fill-rule="evenodd" d="M${x} 5h52v44l-6.5 8-6.5-8-6.5 8-6.5-8-6.5 8-6.5-8-6.5 8-6.5-8zM${x+26} 13l7 11-7 11-7-11zM${x+8} 19h6v10h-6zM${x+38} 19h6v10h-6zM${x+10} 40h32v3h-32z"/>`}).join('');
+
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={p:[],i:0,d:[],c:null,on:false},tick=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const fresh=()=>shuffle(DECK.map((_,i)=>i));
+const stop=()=>{clearInterval(tick);tick=null};
+
+function names(){
+  $('names').replaceChildren(...S.p.map((n,i)=>{const l=document.createElement('li'),b=document.createElement('button'),x=document.createElement('span');b.type='button';b.textContent=n;x.textContent='✕';b.append(x);b.ariaLabel='Quitar a '+n;b.onclick=()=>{S.p.splice(i,1);S.i=0;names();save()};l.append(b);return l}));
+}
+function addName(){
+  const v=$('who').value.trim();if(!v)return;
+  S.p.push(v);$('who').value='';$('msg').textContent='';names();save();
+}
+function draw(anim){
+  stop();
+  $('start').hidden=S.on;$('game').hidden=!S.on;
+  if(!S.on){names();return}
+  const k=$('card'),end=S.c===null&&!S.d.length,n=S.p[S.i];
+  $('acts').hidden=S.c===null;$('draw').hidden=S.c!==null;
+  k.className='';k.onclick=null;
+  if(S.c===null){
+    $('turn').textContent=end?'¡Se acabó la baraja!':'Te toca, '+n;
+    $('hint').textContent=end?'Ya salieron las 52 cartas. ¡Feliz Navidad!':'Toca la baraja y lee tu carta en voz alta';
+    $('draw').textContent=end?'Barajar y jugar otra vez':'Sacar carta';
+    k.classList.add('back');k.innerHTML=flower();k.onclick=take;
+  }else{
+    const c=DECK[S.c];
+    $('turn').textContent=n;$('hint').textContent=c.r?'¡Te salió un reto!':'Lee en voz alta y contesta';
+    k.classList.add(c.r?'r':'q');
+    k.innerHTML=flower('mini')+`<b>${c.r?'Reto':'Pregunta'}</b><p>${c.t}</p>`+(c.s?`<button id="timer">Iniciar ${c.s} segundos</button>`:'');
+    if(c.s)$('timer').onclick=()=>{
+      stop();const t=Date.now()+c.s*1000,b=$('timer');
+      const f=()=>{const r=Math.ceil((t-Date.now())/1000);if(r>0)b.textContent=r+' s';else{stop();b.textContent='¡Tiempo! Repetir';navigator.vibrate?.(300)}};
+      f();tick=setInterval(f,200)};
+    if(anim){void k.offsetWidth;k.classList.add('in')}
+  }
+  $('swap').disabled=!S.d.length;
+  $('left').textContent=S.d.length===1?'Queda 1 carta':`Quedan ${S.d.length} cartas`;
+  save();
+}
+function take(){if(!S.d.length)S.d=fresh();S.c=S.d.pop();draw(true)}
+function pass(){S.c=null;S.i=(S.i+1)%S.p.length;draw()}
+$('add').onsubmit=e=>{e.preventDefault();addName();$('who').focus()};
+$('go').onclick=()=>{addName();if(S.p.length<2){$('msg').textContent='Agreguen al menos a 2 jugadores.';return}S.on=true;S.i=0;S.c=null;S.d=fresh();draw();scrollTo(0,0)};
+$('draw').onclick=take;
+$('next').onclick=pass;
+$('swap').onclick=()=>{ // la carta regresa a la baraja
+  if(!S.d.length)return;const old=S.c;S.c=S.d.pop();S.d.splice(Math.random()*(S.d.length+1)|0,0,old);draw(true)};
+$('skip').onclick=()=>{S.d.splice(Math.random()*(S.d.length+1)|0,0,S.c);pass()};
+$('quit').onclick=()=>{S.on=false;S.c=null;draw();save();scrollTo(0,0)};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.p)&&Array.isArray(o.d))S=o}catch{}
+window.claude?.hot?.snapshot?.(()=>S);
+const boot=d=>{if(d&&Array.isArray(d.p))S=d;draw()};
+const h=window.claude?.hot;h?.ready?h.ready(boot):boot(h?.data);
+}
+</script>
+</body>
+</html>
